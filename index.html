@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Домашний штаб</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --salmon:#F4B8AA;
+    --salmon-deep:#D9694F;
+    --salmon-text:#93361F;
+    --blush:#F6D7D0;
+    --blush-text:#A8574B;
+    --ivory:#F6EEEC;
+    --sand:#F4DDC7;
+    --sand-deep:#C98A3E;
+    --sand-text:#7A521C;
+    --apricot:#F6CAA1;
+    --apricot-deep:#D98B31;
+    --apricot-text:#8A5410;
+    --ink:#3E2A24;
+    --ink-soft:#8C6F63;
+    --ink-faint:#B7A296;
+    --white:#FFFFFF;
+    --danger:#C0432B;
+    --line:rgba(62,42,36,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    padding:40px 20px 80px;
+  }
+  .wrap{max-width:1040px; margin:0 auto;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sand-deep);
+    margin:0 0 10px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:44px;
+    line-height:1.05;
+    margin:0 0 6px;
+    color:var(--ink);
+  }
+  .sub{
+    color:var(--ink-soft);
+    font-size:15px;
+    margin:0 0 32px;
+    max-width:520px;
+  }
+
+  .top-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .whoami{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:100px;
+    padding:6px;
+    flex-shrink:0;
+  }
+  .whoami span.lbl{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    padding-left:10px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .who-btn{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    border:none;
+    border-radius:100px;
+    padding:8px 16px;
+    cursor:pointer;
+    background:transparent;
+    color:var(--ink-soft);
+    transition:all .15s ease;
+  }
+  .who-btn.active.ruslan{background:var(--salmon); color:var(--salmon-text);}
+  .who-btn.active.dasha{background:var(--apricot); color:var(--apricot-text);}
+  .who-btn:not(.active):hover{color:var(--ink);}
+
+  .scoreboard{
+    margin:32px 0 28px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px 24px 20px;
+  }
+  .sb-names{
+    display:flex;
+    justify-content:space-between;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+  }
+  .sb-names .r{color:var(--salmon-text);}
+  .sb-names .d{color:var(--apricot-text); text-align:right;}
+  .sb-names b{font-size:20px; font-family:'Fraunces', serif; font-weight:600; display:block; margin-top:2px; color:var(--ink);}
+  .sb-bar{
+    position:relative;
+    height:14px;
+    border-radius:100px;
+    background:var(--sand);
+    overflow:hidden;
+    display:flex;
+    margin-top:10px;
+  }
+  .sb-fill-r{background:var(--salmon-deep); height:100%; transition:width .5s cubic-bezier(.4,0,.2,1);}
+  .sb-fill-d{background:var(--apricot-deep); height:100%; transition:width .5s cubic-bezier(.4,0,.2,1);}
+  .sb-marker{
+    position:absolute; left:50%; top:-4px; bottom:-4px; width:2px;
+    background:rgba(62,42,36,0.2);
+  }
+  .sb-note{
+    font-size:12px; color:var(--ink-soft); margin-top:10px; text-align:center;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  .tabs{
+    display:flex;
+    gap:6px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:100px;
+    padding:6px;
+    margin-bottom:28px;
+    width:fit-content;
+  }
+  .tab-btn{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    border:none;
+    background:transparent;
+    color:var(--ink-soft);
+    padding:9px 18px;
+    border-radius:100px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab-btn.active{background:var(--ink); color:var(--ivory);}
+  .tab-btn:not(.active):hover{color:var(--ink);}
+
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  .add-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+    margin-bottom:30px;
+  }
+  .add-card h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:17px;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+  .add-form{
+    display:grid;
+    grid-template-columns: 1.8fr 1.2fr 1.1fr 0.7fr auto;
+    gap:10px;
+    align-items:end;
+  }
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field label{
+    font-size:11px; color:var(--ink-soft);
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+  }
+  .field input, .field select{
+    background:var(--ivory);
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:10px 12px;
+    font-size:14px;
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    width:100%;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--salmon-deep);}
+  .add-btn{
+    background:var(--ink);
+    color:var(--ivory);
+    border:none;
+    border-radius:9px;
+    padding:11px 18px;
+    font-family:'Inter', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:filter .15s;
+  }
+  .add-btn:hover{filter:brightness(1.3);}
+  .form-error{
+    grid-column:1/-1;
+    color:var(--danger);
+    font-size:12px;
+    margin-top:-2px;
+  }
+
+  .add-card .hint{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:-6px 0 14px;
+  }
+  .template-form{
+    display:grid;
+    grid-template-columns: 1.8fr 1.1fr 0.7fr auto;
+    gap:10px;
+    align-items:end;
+    margin-bottom:14px;
+  }
+  .template-chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .template-chip{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--ivory);
+    border:1px solid var(--line);
+    border-radius:100px;
+    padding:6px 6px 6px 14px;
+    font-size:13px;
+  }
+  .template-chip button.use-tpl{
+    background:none;
+    border:none;
+    padding:0;
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .template-chip .tpl-meta{
+    color:var(--ink-soft);
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+  }
+  .template-chip .del-tpl{
+    background:var(--sand);
+    color:var(--sand-text);
+    border:none;
+    width:20px;
+    height:20px;
+    border-radius:100px;
+    cursor:pointer;
+    font-size:12px;
+    line-height:1;
+    flex-shrink:0;
+  }
+  .no-templates{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:26px 0 12px;
+  }
+  .section-head:first-child{margin-top:0;}
+  .section-head h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:16px;
+    margin:0;
+    color:var(--ink);
+  }
+  .section-head .count{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-faint);
+  }
+
+  .bank-board{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+  }
+  .col-head{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+  }
+  .col-head .count{
+    background:var(--sand);
+    color:var(--sand-text);
+    border-radius:100px;
+    padding:2px 9px;
+    font-size:11px;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  .col-body{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:8px;
+  }
+  .empty-col{
+    color:var(--ink-soft);
+    font-size:13px;
+    font-style:italic;
+    border:1px dashed var(--line);
+    border-radius:12px;
+    padding:16px 14px;
+    text-align:center;
+    opacity:0.9;
+  }
+
+  .card{
+    background:var(--white);
+    border-radius:13px;
+    padding:14px 15px 12px;
+    color:var(--ink);
+    position:relative;
+    border:1px solid var(--line);
+    border-left-width:4px;
+    border-left-color:var(--sand-deep);
+    border-left-style:solid;
+  }
+  .card.urgent{border-left-color:var(--salmon-deep);}
+  .card.planned{border-left-color:var(--sand-deep);}
+  .card.owner-ruslan{border-left-color:var(--salmon-deep);}
+  .card.owner-dasha{border-left-color:var(--apricot-deep);}
+  .card.done{opacity:0.68;}
+  .card-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:16px;
+    line-height:1.25;
+    margin:0 0 8px;
+  }
+  .card.done .card-title{text-decoration:line-through; color:var(--ink-soft);}
+  .card-meta{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .pts{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    color:var(--sand-text);
+    background:var(--sand);
+    border-radius:6px;
+    padding:2px 7px;
+  }
+  .due{font-family:'JetBrains Mono', monospace; font-size:11.5px;}
+  .due.overdue{color:var(--danger); font-weight:700;}
+  .who-tag{
+    border-radius:6px;
+    padding:2px 8px;
+    font-size:11px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .who-tag.ruslan{background:var(--salmon); color:var(--salmon-text);}
+  .who-tag.dasha{background:var(--apricot); color:var(--apricot-text);}
+  .who-tag.urgent-tag{background:var(--salmon); color:var(--salmon-text);}
+  .who-tag.cat-easy{background:var(--blush); color:var(--blush-text);}
+  .who-tag.cat-medium{background:var(--sand); color:var(--sand-text);}
+  .who-tag.cat-hard{background:var(--salmon); color:var(--salmon-text);}
+
+  .card-actions{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .card-actions button{
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    font-weight:600;
+    border:none;
+    border-radius:7px;
+    padding:7px 10px;
+    cursor:pointer;
+    transition:filter .15s;
+  }
+  .btn-take{background:var(--ink); color:var(--ivory);}
+  .btn-done{background:var(--salmon-deep); color:var(--white);}
+  .btn-back{background:var(--sand); color:var(--sand-text);}
+  .btn-del{background:transparent; color:var(--danger); padding:7px 6px;}
+  .card-actions button:hover{filter:brightness(1.12);}
+
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px;
+    margin-bottom:28px;
+  }
+  .stat-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+  }
+  .stat-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin:0 0 8px;
+  }
+  .stat-value{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:34px;
+    margin:0;
+    color:var(--ink);
+  }
+
+  .stats-people{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+  }
+  .stat-person{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+  }
+  .stat-mini-grid{
+    display:flex;
+    gap:24px;
+    margin:4px 0 10px;
+  }
+  .stat-mini{display:flex; flex-direction:column;}
+  .stat-mini-value{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    color:var(--ink);
+  }
+  .stat-mini-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .stat-breakdown{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:0 0 16px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line);
+  }
+  .task-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:9px 0;
+    border-bottom:1px solid var(--line);
+    font-size:13px;
+  }
+  .task-row:last-child{border-bottom:none;}
+  .task-row-title{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    color:var(--ink);
+    flex:1;
+    min-width:0;
+  }
+  .task-row-meta{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-shrink:0;
+  }
+
+  @media (max-width: 760px){
+    .stats-grid, .stats-people{grid-template-columns:1fr;}
+  }
+
+  .loading{
+    text-align:center;
+    color:var(--ink-soft);
+    padding:30px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+  }
+
+  @media (max-width: 900px){
+    .bank-board{grid-template-columns:1fr;}
+  }
+  @media (max-width: 760px){
+    .add-form{grid-template-columns:1fr 1fr; grid-template-areas: none;}
+    .add-form .add-btn{grid-column:1/-1;}
+    h1{font-size:32px;}
+    .top-row{flex-direction:column;}
+    .tabs{width:100%;}
+    .tab-btn{flex:1;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top-row">
+    <div>
+      <p class="eyebrow">Руслан ⇄ Даша</p>
+      <h1>Чистенький дом Даши и Руслана</h1>
+      <p class="sub">Заводите дела в общий банк, забирайте себе в бэклог и получайте очки.</p>
+    </div>
+    <div class="whoami">
+      <span class="lbl">Я:</span>
+      <button class="who-btn ruslan" id="btn-ruslan" onclick="setCurrentUser('Руслан')">Руслан</button>
+      <button class="who-btn dasha" id="btn-dasha" onclick="setCurrentUser('Даша')">Даша</button>
+    </div>
+  </div>
+
+  <div class="scoreboard">
+    <div class="sb-names">
+      <div class="r">Руслан<b id="pts-ruslan">0</b></div>
+      <div class="d">Даша<b id="pts-dasha">0</b></div>
+    </div>
+    <div class="sb-bar">
+      <div class="sb-fill-r" id="fill-ruslan" style="width:50%;"></div>
+      <div class="sb-fill-d" id="fill-dasha" style="width:50%;"></div>
+      <div class="sb-marker"></div>
+    </div>
+    <p class="sb-note" id="sb-note">Очки за выполненные дела</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn" id="tab-btn-bank" onclick="setTab('bank')">Общий банк</button>
+    <button class="tab-btn" id="tab-btn-ruslan" onclick="setTab('ruslan')">Руслан</button>
+    <button class="tab-btn" id="tab-btn-dasha" onclick="setTab('dasha')">Даша</button>
+    <button class="tab-btn" id="tab-btn-stats" onclick="setTab('stats')">Статистика</button>
+  </div>
+
+  <div class="tab-panel" id="panel-bank">
+    <div class="add-card">
+      <h2>Новое дело в банк</h2>
+      <div class="add-form">
+        <div class="field">
+          <label for="f-title">Название</label>
+          <input id="f-title" type="text" placeholder="Начните вводить или выберите" maxlength="120" list="task-suggestions" autocomplete="off" oninput="applyTemplateIfMatch()">
+          <datalist id="task-suggestions">
+            <option value="Выкинуть мусор">
+            <option value="Вытереть пыль">
+            <option value="Запустить робота-пылесоса">
+            <option value="Подмести пол в гостиной">
+            <option value="Подмести пол в коридоре">
+            <option value="Подмести пол в спальне">
+            <option value="Подмести пол на кухне">
+            <option value="Помыть ванную">
+            <option value="Помыть пол в гостиной">
+            <option value="Помыть пол в коридоре">
+            <option value="Помыть пол в спальне">
+            <option value="Помыть посуду">
+            <option value="Помыть туалет">
+            <option value="Постирать одежду">
+            <option value="Убрать вещи">
+          </datalist>
+        </div>
+        <div class="field">
+          <label for="f-due">Срок выполнения</label>
+          <select id="f-due">
+            <option value="today">Сегодня</option>
+            <option value="week" selected>В течение недели</option>
+            <option value="month">В течение месяца</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-category">Сложность</label>
+          <select id="f-category">
+            <option value="easy">Лёгкое</option>
+            <option value="medium" selected>Среднее</option>
+            <option value="hard">Сложное</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-points">Очки</label>
+          <input id="f-points" type="number" min="1" max="999" value="10">
+        </div>
+        <button class="add-btn" onclick="addTask()">Добавить</button>
+        <div class="form-error" id="form-error" style="display:none;"></div>
+      </div>
+    </div>
+
+    <div class="add-card">
+      <h2>Шаблоны дел</h2>
+      <p class="hint">Сохраните название с очками и сложностью — при следующем вводе такого же названия они подставятся сами.</p>
+      <div class="template-form">
+        <div class="field">
+          <label for="tpl-title">Название шаблона</label>
+          <input id="tpl-title" type="text" placeholder="Например: помыть посуду" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="tpl-category">Сложность</label>
+          <select id="tpl-category">
+            <option value="easy">Лёгкое</option>
+            <option value="medium" selected>Среднее</option>
+            <option value="hard">Сложное</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tpl-points">Очки</label>
+          <input id="tpl-points" type="number" min="1" max="999" value="10">
+        </div>
+        <button class="add-btn" onclick="saveTemplate()">Сохранить шаблон</button>
+      </div>
+      <div class="template-chips" id="template-chips"></div>
+    </div>
+
+    <div class="bank-board">
+      <div>
+        <div class="col-head"><span>Лёгкие дела</span><span class="count" id="count-easy">0</span></div>
+        <div class="col-body" id="col-easy"></div>
+      </div>
+      <div>
+        <div class="col-head"><span>Средние дела</span><span class="count" id="count-medium">0</span></div>
+        <div class="col-body" id="col-medium"></div>
+      </div>
+      <div>
+        <div class="col-head"><span>Сложные дела</span><span class="count" id="count-hard">0</span></div>
+        <div class="col-body" id="col-hard"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panel-ruslan">
+    <div class="section-head">
+      <h3>Бэклог Руслана</h3>
+      <span class="count" id="count-ruslan-progress">0</span>
+    </div>
+    <div class="col-body" id="col-ruslan-progress"></div>
+
+    <div class="section-head">
+      <h3>Выполнено</h3>
+      <span class="count" id="count-ruslan-done">0</span>
+    </div>
+    <div class="col-body" id="col-ruslan-done"></div>
+  </div>
+
+  <div class="tab-panel" id="panel-dasha">
+    <div class="section-head">
+      <h3>Бэклог Даши</h3>
+      <span class="count" id="count-dasha-progress">0</span>
+    </div>
+    <div class="col-body" id="col-dasha-progress"></div>
+
+    <div class="section-head">
+      <h3>Выполнено</h3>
+      <span class="count" id="count-dasha-done">0</span>
+    </div>
+    <div class="col-body" id="col-dasha-done"></div>
+  </div>
+
+  <div class="tab-panel" id="panel-stats">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-label">Всего выполнено дел</p>
+        <p class="stat-value" id="stat-total-done">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Очков заработано вместе</p>
+        <p class="stat-value" id="stat-total-points">0</p>
+      </div>
+    </div>
+
+    <div class="stats-people">
+      <div class="stat-person">
+        <div class="section-head"><h3>Руслан</h3></div>
+        <div class="stat-mini-grid">
+          <div class="stat-mini"><span class="stat-mini-value" id="stat-ruslan-count">0</span><span class="stat-mini-label">дел сделано</span></div>
+          <div class="stat-mini"><span class="stat-mini-value" id="stat-ruslan-points">0</span><span class="stat-mini-label">очков</span></div>
+        </div>
+        <p class="stat-breakdown" id="stat-ruslan-breakdown">Лёгких: 0 · Средних: 0 · Сложных: 0</p>
+        <div class="col-body" id="col-stats-ruslan"></div>
+      </div>
+      <div class="stat-person">
+        <div class="section-head"><h3>Даша</h3></div>
+        <div class="stat-mini-grid">
+          <div class="stat-mini"><span class="stat-mini-value" id="stat-dasha-count">0</span><span class="stat-mini-label">дел сделано</span></div>
+          <div class="stat-mini"><span class="stat-mini-value" id="stat-dasha-points">0</span><span class="stat-mini-label">очков</span></div>
+        </div>
+        <p class="stat-breakdown" id="stat-dasha-breakdown">Лёгких: 0 · Средних: 0 · Сложных: 0</p>
+        <div class="col-body" id="col-stats-dasha"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="loading" id="loading">Загружаем дела…</p>
+
+</div>
+
+<script>
+// ЗАМЕНИТЕ на URL вашего Google Apps Script Web App (см. README.md, шаг 1)
+const API_URL = 'https://script.google.com/macros/s/AKfycbzghmOWRiJ4UEHx1SLZo2G7b1gqqq7Iowax8ewaFJqrmN6EZJX813oGSEZywWvQhbtr/exec';
+
+let tasks = [];
+let templates = [];
+let currentUser = null;
+let activeTab = 'bank';
+const CATEGORY_LABELS = { easy: 'Лёгкое', medium: 'Среднее', hard: 'Сложное' };
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function todayDate(){
+  const d = new Date();
+  d.setHours(0,0,0,0);
+  return d;
+}
+
+function isoDate(d){
+  return d.toISOString().slice(0,10);
+}
+
+function computeDeadline(option){
+  const d = todayDate();
+  if(option === 'week') d.setDate(d.getDate() + 7);
+  if(option === 'month') d.setDate(d.getDate() + 30);
+  return isoDate(d);
+}
+
+function daysUntil(deadlineStr){
+  const deadline = new Date(deadlineStr + 'T00:00:00');
+  const diffMs = deadline - todayDate();
+  return Math.round(diffMs / 86400000);
+}
+
+function isUrgent(t){
+  if(!t.deadline) return false;
+  return daysUntil(t.deadline) < 3;
+}
+
+function loadUser(){
+  currentUser = localStorage.getItem('current-user');
+  updateUserButtons();
+}
+
+function setCurrentUser(name){
+  currentUser = name;
+  updateUserButtons();
+  try{
+    localStorage.setItem('current-user', name);
+  }catch(e){ console.error('Не удалось сохранить пользователя', e); }
+}
+
+function updateUserButtons(){
+  document.getElementById('btn-ruslan').classList.toggle('active', currentUser === 'Руслан');
+  document.getElementById('btn-dasha').classList.toggle('active', currentUser === 'Даша');
+}
+
+function setTab(tab){
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-btn-' + tab).classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+async function apiGet(key){
+  const res = await fetch(`${API_URL}?key=${encodeURIComponent(key)}`);
+  const data = await res.json();
+  return data.value ? JSON.parse(data.value) : null;
+}
+
+async function apiSet(key, value){
+  await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ key, value: JSON.stringify(value) })
+  });
+}
+
+async function loadTasks(){
+  if(API_URL.indexOf('ВСТАВЬТЕ') !== -1){
+    document.getElementById('loading').textContent = 'Не настроен API_URL — см. README.md';
+    return;
+  }
+  try{
+    tasks = (await apiGet('tasks')) || [];
+    templates = (await apiGet('templates')) || [];
+    document.getElementById('loading').style.display = 'none';
+  }catch(e){
+    console.error('Не удалось загрузить данные', e);
+    document.getElementById('loading').textContent = 'Не удалось загрузить данные. Проверьте API_URL и подключение.';
+  }
+  render();
+  renderTemplates();
+}
+
+async function saveTasks(){
+  try{
+    await apiSet('tasks', tasks);
+  }catch(e){
+    console.error('Ошибка сохранения в таблицу', e);
+  }
+}
+
+async function saveTemplates(){
+  try{
+    await apiSet('templates', templates);
+  }catch(e){
+    console.error('Ошибка сохранения шаблонов', e);
+  }
+}
+
+function saveTemplate(){
+  const titleEl = document.getElementById('tpl-title');
+  const catEl = document.getElementById('tpl-category');
+  const ptsEl = document.getElementById('tpl-points');
+
+  const title = titleEl.value.trim();
+  const category = catEl.value;
+  const points = parseInt(ptsEl.value, 10);
+
+  if(!title || !points || points < 1){
+    alert('Впишите название шаблона и укажите очки (минимум 1).');
+    return;
+  }
+
+  const existing = templates.find(tpl => tpl.title.toLowerCase() === title.toLowerCase());
+  if(existing){
+    existing.category = category;
+    existing.points = points;
+  } else {
+    templates.push({ title, category, points });
+  }
+
+  titleEl.value = '';
+  catEl.value = 'medium';
+  ptsEl.value = 10;
+
+  saveTemplates();
+  renderTemplates();
+}
+
+function deleteTemplate(title){
+  templates = templates.filter(tpl => tpl.title !== title);
+  saveTemplates();
+  renderTemplates();
+}
+
+function useTemplate(title){
+  const tpl = templates.find(t => t.title === title);
+  if(!tpl) return;
+  document.getElementById('f-title').value = tpl.title;
+  document.getElementById('f-category').value = tpl.category;
+  document.getElementById('f-points').value = tpl.points;
+}
+
+function applyTemplateIfMatch(){
+  const val = document.getElementById('f-title').value.trim().toLowerCase();
+  const tpl = templates.find(t => t.title.toLowerCase() === val);
+  if(tpl){
+    document.getElementById('f-category').value = tpl.category;
+    document.getElementById('f-points').value = tpl.points;
+  }
+}
+
+function renderTemplates(){
+  const datalist = document.getElementById('task-suggestions');
+  const staticTitles = Array.from(datalist.options)
+    .map(o => o.value)
+    .filter(v => !templates.some(t => t.title === v));
+  datalist.innerHTML = '';
+  [...staticTitles, ...templates.map(t => t.title)]
+    .sort((a,b) => a.localeCompare(b, 'ru'))
+    .forEach(title => {
+      const opt = document.createElement('option');
+      opt.value = title;
+      datalist.appendChild(opt);
+    });
+
+  const container = document.getElementById('template-chips');
+  if(!templates.length){
+    container.innerHTML = '<span class="no-templates">Пока нет сохранённых шаблонов.</span>';
+    return;
+  }
+  container.innerHTML = templates
+    .slice()
+    .sort((a,b) => a.title.localeCompare(b.title, 'ru'))
+    .map(t => `
+      <div class="template-chip">
+        <button class="use-tpl" onclick="useTemplate('${t.title.replace(/'/g, "\\'")}')">${escapeHtml(t.title)}</button>
+        <span class="tpl-meta">+${t.points} · ${CATEGORY_LABELS[t.category]}</span>
+        <button class="del-tpl" onclick="deleteTemplate('${t.title.replace(/'/g, "\\'")}')" aria-label="Удалить шаблон">✕</button>
+      </div>
+    `).join('');
+}
+
+function addTask(){
+  const titleEl = document.getElementById('f-title');
+  const dueEl = document.getElementById('f-due');
+  const catEl = document.getElementById('f-category');
+  const ptsEl = document.getElementById('f-points');
+  const errEl = document.getElementById('form-error');
+
+  const title = titleEl.value.trim();
+  const dueOption = dueEl.value;
+  const category = catEl.value;
+  const points = parseInt(ptsEl.value, 10);
+
+  if(!title){
+    errEl.textContent = 'Впишите название дела.';
+    errEl.style.display = 'block';
+    return;
+  }
+  if(!points || points < 1){
+    errEl.textContent = 'Укажите количество очков (минимум 1).';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  tasks.push({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,7),
+    title,
+    dueOption,
+    deadline: computeDeadline(dueOption),
+    category,
+    points,
+    status: 'bank',
+    owner: null,
+    doneBy: null,
+    createdAt: Date.now()
+  });
+
+  titleEl.value = '';
+  dueEl.value = 'week';
+  catEl.value = 'medium';
+  ptsEl.value = 10;
+
+  saveTasks();
+  render();
+}
+
+function takeTask(id){
+  if(!currentUser){
+    alert('Сначала выберите, кто вы — Руслан или Даша.');
+    return;
+  }
+  const t = tasks.find(x => x.id === id);
+  if(!t) return;
+  t.status = 'in_progress';
+  t.owner = currentUser;
+  saveTasks();
+  render();
+}
+
+function completeTask(id){
+  const t = tasks.find(x => x.id === id);
+  if(!t) return;
+  t.status = 'done';
+  t.doneBy = t.owner;
+  saveTasks();
+  render();
+}
+
+function returnToBank(id){
+  const t = tasks.find(x => x.id === id);
+  if(!t) return;
+  t.status = 'bank';
+  t.owner = null;
+  t.doneBy = null;
+  saveTasks();
+  render();
+}
+
+function reopenTask(id){
+  const t = tasks.find(x => x.id === id);
+  if(!t) return;
+  t.status = 'in_progress';
+  t.doneBy = null;
+  saveTasks();
+  render();
+}
+
+function deleteTask(id){
+  tasks = tasks.filter(x => x.id !== id);
+  saveTasks();
+  render();
+}
+
+function formatDate(str){
+  if(!str) return null;
+  const [y,m,d] = str.split('-');
+  return `${d}.${m}.${y}`;
+}
+
+function dueInfo(t, urgent){
+  if(urgent){
+    const days = daysUntil(t.deadline);
+    if(days < 0) return { text: `Просрочено · ${formatDate(t.deadline)}`, overdue: true };
+    if(days === 0) return { text: 'Сегодня', overdue: false };
+    if(days === 1) return { text: 'Завтра', overdue: false };
+    return { text: formatDate(t.deadline), overdue: false };
+  }
+  const span = t.dueOption === 'month' ? 'месяца' : 'недели';
+  return { text: `Выполнить в течение ${span} до: ${formatDate(t.deadline)}`, overdue: false };
+}
+
+function cardHtml(t, context){
+  const isDone = t.status === 'done';
+  const urgent = !isDone && isUrgent(t);
+  const ownerClass = t.owner === 'Руслан' ? 'owner-ruslan' : t.owner === 'Даша' ? 'owner-dasha' : '';
+  const urgencyClass = urgent ? 'urgent' : 'planned';
+  const due = dueInfo(t, urgent);
+
+  const dueHtml = `<span class="due${due.overdue ? ' overdue' : ''}">${due.text}</span>`;
+  const catTag = `<span class="who-tag cat-${t.category}">${CATEGORY_LABELS[t.category]}</span>`;
+
+  let ownerTag = '';
+  if(context !== 'bank' && t.owner){
+    ownerTag = `<span class="who-tag ${t.owner === 'Руслан' ? 'ruslan' : 'dasha'}">${t.owner}</span>`;
+  }
+  const urgentTag = urgent ? `<span class="who-tag urgent-tag">Срочно</span>` : '';
+
+  let actions = '';
+  if(context === 'bank'){
+    actions = `
+      <button class="btn-take" onclick="takeTask('${t.id}')">Взять в работу</button>
+      <button class="btn-del" onclick="deleteTask('${t.id}')" aria-label="Удалить">Удалить</button>
+    `;
+  } else if(context === 'progress'){
+    actions = `
+      <button class="btn-done" onclick="completeTask('${t.id}')">Готово ✓</button>
+      <button class="btn-back" onclick="returnToBank('${t.id}')">Вернуть в банк</button>
+      <button class="btn-del" onclick="deleteTask('${t.id}')">Удалить</button>
+    `;
+  } else {
+    actions = `
+      <button class="btn-back" onclick="reopenTask('${t.id}')">Вернуть в работу</button>
+      <button class="btn-del" onclick="deleteTask('${t.id}')">Удалить</button>
+    `;
+  }
+
+  return `
+    <div class="card ${context === 'bank' ? urgencyClass : ownerClass} ${isDone ? 'done' : ''}">
+      <p class="card-title">${escapeHtml(t.title)}</p>
+      <div class="card-meta">
+        <span class="pts">+${t.points}</span>
+        ${context !== 'bank' ? catTag : ''}
+        ${urgentTag}
+        ${ownerTag}
+      </div>
+      <div class="card-meta">
+        ${dueHtml}
+      </div>
+      <div class="card-actions">${actions}</div>
+    </div>
+  `;
+}
+
+function renderList(el, items, context, emptyText){
+  el.innerHTML = items.length
+    ? items.map(t => cardHtml(t, context)).join('')
+    : `<div class="empty-col">${emptyText}</div>`;
+}
+
+function render(){
+  const bank = tasks.filter(t => t.status === 'bank');
+  const sortByUrgency = (a,b) => (isUrgent(b)?1:0) - (isUrgent(a)?1:0);
+
+  ['easy','medium','hard'].forEach(cat => {
+    const items = bank.filter(t => t.category === cat).sort(sortByUrgency);
+    document.getElementById(`count-${cat}`).textContent = items.length;
+    renderList(document.getElementById(`col-${cat}`), items, 'bank', 'Пока пусто.');
+  });
+
+  ['Руслан', 'Даша'].forEach(person => {
+    const key = person === 'Руслан' ? 'ruslan' : 'dasha';
+    const progress = tasks.filter(t => t.status === 'in_progress' && t.owner === person);
+    const done = tasks.filter(t => t.status === 'done' && t.doneBy === person);
+    document.getElementById(`count-${key}-progress`).textContent = progress.length;
+    document.getElementById(`count-${key}-done`).textContent = done.length;
+    renderList(document.getElementById(`col-${key}-progress`), progress, 'progress', 'Бэклог пуст — загляните в общий банк.');
+    renderList(document.getElementById(`col-${key}-done`), done, 'done', 'Ещё ничего не выполнено.');
+  });
+
+  const ruslanPts = tasks.filter(t => t.status === 'done' && t.doneBy === 'Руслан').reduce((s,t) => s + t.points, 0);
+  const dashaPts = tasks.filter(t => t.status === 'done' && t.doneBy === 'Даша').reduce((s,t) => s + t.points, 0);
+  const total = ruslanPts + dashaPts;
+
+  document.getElementById('pts-ruslan').textContent = ruslanPts;
+  document.getElementById('pts-dasha').textContent = dashaPts;
+
+  const rPct = total > 0 ? (ruslanPts / total) * 100 : 50;
+  document.getElementById('fill-ruslan').style.width = rPct + '%';
+  document.getElementById('fill-dasha').style.width = (100 - rPct) + '%';
+
+  const note = document.getElementById('sb-note');
+  if(total === 0){
+    note.textContent = 'Очки за выполненные дела — пока баланс не начат';
+  } else if(ruslanPts === dashaPts){
+    note.textContent = 'Ровный счёт';
+  } else {
+    const leader = ruslanPts > dashaPts ? 'Руслан' : 'Даша';
+    note.textContent = `Впереди: ${leader}`;
+  }
+
+  renderStats(ruslanPts, dashaPts);
+}
+
+function taskRowHtml(t){
+  return `
+    <div class="task-row">
+      <span class="task-row-title">${escapeHtml(t.title)}</span>
+      <span class="task-row-meta">
+        <span class="who-tag cat-${t.category}">${CATEGORY_LABELS[t.category]}</span>
+        <span class="pts">+${t.points}</span>
+      </span>
+    </div>
+  `;
+}
+
+function renderStats(ruslanPts, dashaPts){
+  const done = tasks.filter(t => t.status === 'done');
+  const ruslanDone = done.filter(t => t.doneBy === 'Руслан');
+  const dashaDone = done.filter(t => t.doneBy === 'Даша');
+
+  document.getElementById('stat-total-done').textContent = done.length;
+  document.getElementById('stat-total-points').textContent = ruslanPts + dashaPts;
+
+  document.getElementById('stat-ruslan-count').textContent = ruslanDone.length;
+  document.getElementById('stat-ruslan-points').textContent = ruslanPts;
+  document.getElementById('stat-dasha-count').textContent = dashaDone.length;
+  document.getElementById('stat-dasha-points').textContent = dashaPts;
+
+  const breakdown = (list) => {
+    const easy = list.filter(t => t.category === 'easy').length;
+    const medium = list.filter(t => t.category === 'medium').length;
+    const hard = list.filter(t => t.category === 'hard').length;
+    return `Лёгких: ${easy} · Средних: ${medium} · Сложных: ${hard}`;
+  };
+  document.getElementById('stat-ruslan-breakdown').textContent = breakdown(ruslanDone);
+  document.getElementById('stat-dasha-breakdown').textContent = breakdown(dashaDone);
+
+  const sortRecent = (a,b) => b.createdAt - a.createdAt;
+  document.getElementById('col-stats-ruslan').innerHTML = ruslanDone.length
+    ? ruslanDone.sort(sortRecent).map(taskRowHtml).join('')
+    : '<div class="empty-col">Пока ничего не выполнено.</div>';
+  document.getElementById('col-stats-dasha').innerHTML = dashaDone.length
+    ? dashaDone.sort(sortRecent).map(taskRowHtml).join('')
+    : '<div class="empty-col">Пока ничего не выполнено.</div>';
+}
+
+(async function init(){
+  loadUser();
+  setTab('bank');
+  await loadTasks();
+  setInterval(loadTasks, 15000);
+})();
+</script>
+</body>
+</html>
